@@ -1,9 +1,11 @@
-export default function DashboardPage() {
+import { getDictionary } from "@/i18n/server";
+export default async function DashboardPage() {
+  const { t } = await getDictionary();
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{t.nav.dashboard}</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Metrics, charts and low-stock alerts land here in the next phase.
+        {t.common.loading.replace("...", "")} — coming in the next phase.
       </p>
     </div>
   );
